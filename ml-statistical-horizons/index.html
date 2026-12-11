@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+  Participant page for the Statistical Horizons Machine Learning seminar (3-day, Jan 6-8, 2027).
+  Not linked from the site nav. Every link points at a raw file on main in
+  https://github.com/bdesmarais/intro-ml-statistical-horizons-3day (https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/<path>).
+  The page expects these paths, which labman task agent-work/2026-12-11-three-day-reorg.md
+  in that repo tells the lab agent to produce. Keep them in step if either side changes.
+  ml-statistical-horizons-3day-materials.zip
+  tutorials/packages_needed.R
+  slides/day1_intro_and_evaluation.pdf
+  slides/day2_regression_and_regularization.pdf
+  slides/day3_learners_and_interpretation.pdf
+  tutorials/day1_intro_and_evaluation/gerber_green_larimer_turnout/gerber_green_larimer_turnout.R
+  tutorials/day1_intro_and_evaluation/desposato_wang_wu_trust/desposato_wang_wu_trust.R
+  tutorials/day1_intro_and_evaluation/desposato_wang_wu_trust/desposato_wang_wu_trust_with_exercises.R
+  tutorials/day2_regression_and_regularization/kim_fdi_networks/kim_fdi_networks.R
+  tutorials/day2_regression_and_regularization/elaissaoui_student_grades/elaissaoui_student_grades.R
+  tutorials/day2_regression_and_regularization/turnout_state/turnout_state.R
+  tutorials/day2_regression_and_regularization/castelli_froio_farright_media/castelli_froio_farright_media.R
+  tutorials/day2_regression_and_regularization/castelli_froio_farright_media/castelli_froio_farright_media_with_exercises.R
+  tutorials/day3_learners_and_interpretation/gibler_braithwaite/gibler_braithwaite.R
+  tutorials/day3_learners_and_interpretation/lyon_malik_policing/lyon_malik_policing.R
+  tutorials/day3_learners_and_interpretation/turcotte_covid_severity/turcotte_covid_severity.R
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Machine Learning: Statistical Horizons, January 2027</title>
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 1.5rem 1.25rem 3rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background: #ffffff;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0.5rem 0 0.5rem; color: #001e44; }
+  h2 { font-size: 1.3rem; margin: 2.25rem 0 0.5rem; color: #001e44; }
+  h3 { font-size: 1.05rem; margin: 1rem 0 0.4rem; color: #001e44; }
+  p { margin: 0 0 1rem; }
+  ol, ul { padding-left: 1.6rem; margin: 0 0 1.25rem; }
+  li { margin-bottom: 0.6rem; padding-left: 0.25rem; }
+  a { color: #1e407c; }
+  .meta { color: #333333; }
+  .download {
+    display: inline-block; margin: 0.5rem 0 1rem; padding: 0.8rem 1.4rem;
+    background: #1e407c; color: #ffffff; font-weight: 600; text-decoration: none; border-radius: 6px;
+  }
+  .download:hover { background: #001e44; }
+  .slides a { font-weight: 600; }
+  .file { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; color: #555555; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95em; }
+  section { border-top: 1px solid #c8c8c8; }
+  footer { max-width: 44rem; margin: 2.5rem auto 0; padding-top: 1rem; border-top: 1px solid #c8c8c8; font-size: 1rem; color: #333333; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #eaeaea; background: #121212; }
+    h1, h2, h3 { color: #9cc3ff; }
+    a { color: #9cc3ff; }
+    .meta, .file { color: #bbbbbb; }
+    .download { background: #9cc3ff; color: #001e44; }
+    .download:hover { background: #c4dcff; }
+    section { border-top-color: #444444; }
+    footer { color: #cccccc; border-top-color: #444444; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Machine Learning</h1>
+  <p class="meta">A 3-day livestream seminar with <a href="https://statisticalhorizons.com/seminars/machine-learning/">Statistical Horizons</a>, taught by Bruce Desmarais.<br>
+  Wednesday, January 6 to Friday, January 8, 2027. Sessions run 10:00am to 12:30pm and 1:30pm to 3:30pm ET.</p>
+
+  <p><a class="download" href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/ml-statistical-horizons-3day-materials.zip">Download all materials (zip)</a></p>
+  <p>The zip holds the slides for all three days and every R script with its data. Unzip the file anywhere on your computer. The links below give the same files one at a time.</p>
+
+  <h2>Before the seminar</h2>
+  <ol>
+    <li>Install R from <a href="https://cran.r-project.org/">CRAN</a> (any version from 4.3 on).</li>
+    <li>Install the free RStudio Desktop from <a href="https://posit.co/download/rstudio-desktop/">Posit</a>.</li>
+    <li>Download <a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/tutorials/packages_needed.R">packages_needed.R</a> (also in the zip), open the file in RStudio, and click <strong>Source</strong>. The script installs any package you are missing and then loads each one. Run the script once before Day 1, since the first install can take several minutes.</li>
+  </ol>
+  <p>Each tutorial is a plain R script. Open the script in RStudio and run the lines in order (Ctrl+Enter, or Cmd+Enter on a Mac); the comments explain each step. The scripts read their data from the web, so stay online while you work.</p>
+
+  <section>
+    <h2>Day 1: Wednesday, January 6</h2>
+    <p>Introduction to machine learning and predictive modeling. Predictive vs. explanatory modeling, and evaluating predictive performance with held-out data and cross-validation.</p>
+    <p class="slides"><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/slides/day1_intro_and_evaluation.pdf">Day 1 slides (PDF)</a></p>
+    <h3>R scripts</h3>
+    <ul>
+      <li><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/tutorials/day1_intro_and_evaluation/gerber_green_larimer_turnout/gerber_green_larimer_turnout.R">Gerber, Green and Larimer: social pressure and turnout</a> <span class="file">gerber_green_larimer_turnout.R</span></li>
+      <li><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/tutorials/day1_intro_and_evaluation/desposato_wang_wu_trust/desposato_wang_wu_trust.R">Desposato, Wang and Wu: political trust</a> <span class="file">desposato_wang_wu_trust.R</span></li>
+      <li><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/tutorials/day1_intro_and_evaluation/desposato_wang_wu_trust/desposato_wang_wu_trust_with_exercises.R">Desposato, Wang and Wu: political trust, with exercises</a> <span class="file">desposato_wang_wu_trust_with_exercises.R</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Day 2: Thursday, January 7</h2>
+    <p>Regression recap, then variable selection and regularization. Linear and logistic regression, flexible regression terms, best subsets, ridge and lasso.</p>
+    <p class="slides"><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/slides/day2_regression_and_regularization.pdf">Day 2 slides (PDF)</a></p>
+    <h3>R scripts</h3>
+    <ul>
+      <li><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/tutorials/day2_regression_and_regularization/kim_fdi_networks/kim_fdi_networks.R">Kim: foreign direct investment networks</a> <span class="file">kim_fdi_networks.R</span></li>
+      <li><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/tutorials/day2_regression_and_regularization/elaissaoui_student_grades/elaissaoui_student_grades.R">El Aissaoui: student grades</a> <span class="file">elaissaoui_student_grades.R</span></li>
+      <li><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/tutorials/day2_regression_and_regularization/turnout_state/turnout_state.R">State voter turnout</a> <span class="file">turnout_state.R</span></li>
+      <li><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/tutorials/day2_regression_and_regularization/castelli_froio_farright_media/castelli_froio_farright_media.R">Castelli and Froio: far-right parties in the media</a> <span class="file">castelli_froio_farright_media.R</span></li>
+      <li><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/tutorials/day2_regression_and_regularization/castelli_froio_farright_media/castelli_froio_farright_media_with_exercises.R">Castelli and Froio: far-right parties in the media, with exercises</a> <span class="file">castelli_froio_farright_media_with_exercises.R</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Day 3: Friday, January 8</h2>
+    <p>Machine learning methods for prediction. k-nearest neighbors, support vector machines, trees and random forests, XGBoost, and interpreting the models.</p>
+    <p class="slides"><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/slides/day3_learners_and_interpretation.pdf">Day 3 slides (PDF)</a></p>
+    <h3>R scripts</h3>
+    <ul>
+      <li><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/tutorials/day3_learners_and_interpretation/gibler_braithwaite/gibler_braithwaite.R">Gibler and Braithwaite: interstate conflict</a> <span class="file">gibler_braithwaite.R</span></li>
+      <li><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/tutorials/day3_learners_and_interpretation/lyon_malik_policing/lyon_malik_policing.R">Lyon and Malik: trust in the police</a> <span class="file">lyon_malik_policing.R</span></li>
+      <li><a href="https://github.com/bdesmarais/intro-ml-statistical-horizons-3day/raw/main/tutorials/day3_learners_and_interpretation/turcotte_covid_severity/turcotte_covid_severity.R">Turcotte: COVID-19 severity</a> <span class="file">turcotte_covid_severity.R</span></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>Questions about the materials: Bruce Desmarais, Penn State. Course logistics: Statistical Horizons.</p>
+</footer>
+</body>
+</html>
