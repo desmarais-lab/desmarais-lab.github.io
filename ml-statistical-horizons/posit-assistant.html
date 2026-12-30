@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Optional: Posit Assistant in RStudio (Machine Learning, Statistical Horizons)</title>
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 1.5rem 1.25rem 3rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background: #ffffff;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0.5rem 0 0.5rem; color: #001e44; }
+  h2 { font-size: 1.3rem; margin: 2.25rem 0 0.5rem; color: #001e44; }
+  h3 { font-size: 1.05rem; margin: 1rem 0 0.4rem; color: #001e44; }
+  p { margin: 0 0 1rem; }
+  ol, ul { padding-left: 1.6rem; margin: 0 0 1.25rem; }
+  li { margin-bottom: 0.6rem; padding-left: 0.25rem; }
+  a { color: #1e407c; }
+  .meta { color: #333333; }
+  .download {
+    display: inline-block; margin: 0.5rem 0 1rem; padding: 0.8rem 1.4rem;
+    background: #1e407c; color: #ffffff; font-weight: 600; text-decoration: none; border-radius: 6px;
+  }
+  .download:hover { background: #001e44; }
+  .slides a { font-weight: 600; }
+  .file { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; color: #555555; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95em; }
+  section { border-top: 1px solid #c8c8c8; }
+  footer { max-width: 44rem; margin: 2.5rem auto 0; padding-top: 1rem; border-top: 1px solid #c8c8c8; font-size: 1rem; color: #333333; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #eaeaea; background: #121212; }
+    h1, h2, h3 { color: #9cc3ff; }
+    a { color: #9cc3ff; }
+    .meta, .file { color: #bbbbbb; }
+    .download { background: #9cc3ff; color: #001e44; }
+    .download:hover { background: #c4dcff; }
+    section { border-top-color: #444444; }
+    footer { color: #cccccc; border-top-color: #444444; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">&larr; Back to the seminar page</a></p>
+  <h1>Optional: an AI assistant in RStudio</h1>
+  <p class="meta">For the Machine Learning seminar with Statistical Horizons, January 6 to 8, 2027.</p>
+
+  <p>Posit Assistant is an AI chat assistant built into RStudio. It can see the scripts you have open and the data and packages loaded in your R session. You can ask it to explain a line of code, fix an error or draft a few lines for a new model. I will show it during the seminar. Using it is optional, and you will not need it for any of the tutorials.</p>
+  <p>The assistant runs on a model from an AI provider such as Anthropic (Claude) or OpenAI (ChatGPT). The setup below connects your own API key from one of those providers, so you pay the provider directly for what you use and need no Posit subscription.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><strong>RStudio Desktop 2026.04.0 or later.</strong> In RStudio, choose <strong>Help &gt; About RStudio</strong> to see your version. If it is older, install the current version from <a href="https://posit.co/download/rstudio-desktop/">Posit</a>.</li>
+    <li><strong>An API key from Anthropic or OpenAI.</strong> A key is separate from a Claude Pro or ChatGPT Plus subscription. Those chat plans do not include API access, so you need an API account even if you already pay for one of them. Both providers bill API use by the amount of text sent and received. Light use over a three-day course should cost a few dollars.</li>
+  </ul>
+
+  <h2>Step 1. Get an API key</h2>
+  <h3>Anthropic (Claude)</h3>
+  <ol>
+    <li>Sign in or create an account at the <a href="https://console.anthropic.com/">Claude Console</a>.</li>
+    <li>Add a payment method and a small amount of credit under billing. Five dollars is plenty for the seminar.</li>
+    <li>Open the API keys page, choose <strong>Create Key</strong>, give it a name such as "RStudio" and copy the key. The console shows the full key only once, so paste it somewhere safe right away.</li>
+  </ol>
+  <h3>OpenAI (ChatGPT)</h3>
+  <ol>
+    <li>Sign in or create an account at the <a href="https://platform.openai.com/">OpenAI platform</a>.</li>
+    <li>Add a payment method and a small amount of credit under billing.</li>
+    <li>Go to <a href="https://platform.openai.com/api-keys">platform.openai.com/api-keys</a>, create a new secret key and copy it.</li>
+  </ol>
+  <p>Treat the key like a password. Anyone who has it can run up charges on your account. Do not paste it into an R script, an email or a shared file.</p>
+
+  <h2>Step 2. Install Posit Assistant</h2>
+  <ol>
+    <li>Open RStudio and click the <strong>Posit Assistant</strong> button on the toolbar, near the top right. The Posit Assistant pane opens.</li>
+    <li>Click <strong>Install Posit Assistant</strong>. RStudio downloads and installs the add-in, which takes a minute.</li>
+  </ol>
+
+  <h2>Step 3. Connect your key</h2>
+  <ol>
+    <li>In the Posit Assistant pane, click <strong>Configure provider</strong>.</li>
+    <li>From the list of providers, choose <strong>Anthropic</strong> or <strong>OpenAI</strong> to match your key. (The list also offers Posit AI Pass, which is Posit's paid subscription and needs a Posit account. You can skip that option.)</li>
+    <li>Paste your API key when asked and save.</li>
+    <li>Pick a model from the model menu in the pane. A mid-sized model such as Claude Sonnet is a good default, since it is fast and inexpensive. The largest models cost more per question.</li>
+  </ol>
+  <p>To change the provider, key or model later, use the settings (gear) menu in the Posit Assistant pane.</p>
+
+  <h2>Step 4. Try it</h2>
+  <p>Open one of the seminar scripts, run the first few lines so the data are loaded, then type a question in the Posit Assistant pane and press Enter. For example:</p>
+  <ul>
+    <li>"Explain what this cv.glmnet() call is doing." (with the line highlighted)</li>
+    <li>"Why does this line give me an error?" (paste the error message)</li>
+    <li>"Add a line that plots the cross-validated error against lambda."</li>
+  </ul>
+  <p>Read what it suggests before you run any code. The assistant is often right and sometimes confidently wrong, and the habit of checking its output is one of the skills we will practice.</p>
+
+  <h2>Another way to supply the key</h2>
+  <p>If you would rather not paste the key into RStudio's settings, Posit Assistant also reads it from an environment variable, <code>ANTHROPIC_API_KEY</code> or <code>OPENAI_API_KEY</code>. One way to set it is to run <code>usethis::edit_r_environ()</code> in the R console, add a line such as <code>ANTHROPIC_API_KEY=your-key-here</code>, save the file and restart RStudio. The variable has to be set before RStudio starts.</p>
+
+  <h2>Privacy</h2>
+  <p>When you use the assistant, your question and the parts of your code and data it needs are sent to the provider you chose. That is fine for the seminar datasets, which are all public. Check your institution's rules before using it with confidential or restricted data, and read your provider's data policy for API use.</p>
+
+  <h2>If something does not work</h2>
+  <ul>
+    <li>No Posit Assistant button: check your RStudio version and update if it is older than 2026.04.0.</li>
+    <li>An error about the key or billing: confirm the key was copied in full and that your provider account has credit.</li>
+    <li>Posit's full documentation is at <a href="https://docs.posit.co/ide/user/ide/guide/tools/posit-ai.html">docs.posit.co</a>.</li>
+  </ul>
+</main>
+<footer>
+  <p>Questions about the materials: Bruce Desmarais, Penn State. Course logistics: Statistical Horizons.</p>
+</footer>
+</body>
+</html>
